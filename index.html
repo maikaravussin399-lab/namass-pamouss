@@ -195,11 +195,44 @@ dialog.fiche::backdrop { background: rgba(12, 9, 34, 0.65); }
 .book { max-width: 640px; }
 .contact { border: 1px solid var(--line); background: var(--bg); padding: 24px; }
 .contact h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
-.contact .mail { display: block; margin: 16px 0 12px; font: 800 1.8rem var(--font-display); overflow-wrap: anywhere; user-select: all; }
-.contact .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.channels { margin: 18px 0 8px; }
+.channels > div { padding: 14px 0; border-top: 1px solid var(--line); }
+.channels dt { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.channels dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.chan { font: 800 1.35rem var(--font-display); color: var(--fg); text-decoration: none; overflow-wrap: anywhere; }
+.chan:hover { text-decoration: underline; }
+.btn-sm { min-height: 36px; padding: 0 14px; font-size: 0.85rem; }
 #copy-status { color: var(--muted); font-size: 0.9rem; }
 
 footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 0.9rem; }
+
+/* Liste des représentations */
+.dates { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+.dates li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 20px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
+.dates li:last-child { border-bottom: 1px solid var(--line); }
+.date { font-family: var(--font-display); line-height: 1; }
+.date .day { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; }
+.date .mon { display: block; margin-top: 4px; font: 600 0.78rem var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.what strong { display: block; font-size: 1.1rem; }
+.what span { color: var(--muted); font-size: 0.95rem; }
+
+/* Photos de la tournée */
+.photos { list-style: none; margin: 0; padding: 0; column-count: 3; column-gap: 12px; }
+.photos li { break-inside: avoid; margin: 0 0 12px; }
+.credit { margin: 14px 0 0; font-size: 0.9rem; color: var(--muted); font-style: italic; }
+.ph-btn { display: block; width: 100%; padding: 0; border: 0; background: var(--surface); cursor: zoom-in; border-radius: 3px; overflow: hidden; }
+.ph-btn img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) { .ph-btn img { transition: transform 0.35s ease; } .ph-btn:hover img { transform: scale(1.03); } }
+dialog.lightbox { padding: 0; border: 0; background: var(--stage); color: var(--stage-fg); width: min(1100px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: hidden; }
+dialog.lightbox::backdrop { background: rgba(12, 9, 34, 0.8); }
+.lb-stage { display: grid; place-items: center; padding: 12px 12px 0; }
+.lb-stage img { max-width: 100%; max-height: calc(100dvh - 130px); width: auto; height: auto; object-fit: contain; display: block; }
+.lb-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; }
+.lb-bar .count { color: rgba(251, 243, 232, 0.75); font-size: 0.9rem; }
+.lb-bar .btn-line { background: transparent; color: var(--stage-fg); border-color: rgba(251, 243, 232, 0.4); }
+.lb-bar .grp { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 820px) { .photos { column-count: 2; } }
+@media (max-width: 460px) { .photos { column-count: 1; } }
 
 @media (max-width: 820px) {
   .hero-inner, .play, .book { grid-template-columns: minmax(0, 1fr); }
@@ -223,6 +256,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
       <a href="#spectacle" data-nav="spectacle">Le spectacle</a>
       <a href="#troupe" data-nav="troupe">La troupe</a>
       <a href="#galerie" data-nav="galerie">Galerie</a>
+      <a href="#passes" data-nav="passes">Spectacles passés</a>
       <a href="#reserver" data-nav="reserver">Contact</a>
     </nav>
   </div>
@@ -281,7 +315,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
           <div><dt>Texte</dt><dd>François Intriere</dd></div>
           <div><dt>Distribution</dt><dd>4 comédiens</dd></div>
           <div><dt>Durée</dt><dd>1h, sans entracte</dd></div>
-          <div><dt>Public</dt><dd>Dès 8 ans</dd></div>
+          <div><dt>Public</dt><dd>Dès 12 ans</dd></div>
         </dl>
       </div>
     </div>
@@ -291,14 +325,28 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
     <div class="wrap">
       <p class="eyebrow">Galerie</p>
       <h2>Dans les coulisses et sur scène</h2>
-      <div class="gallery">
-        <div class="tile g0"><span>Répétition</span></div>
-        <div class="tile g1"><span>Essayage des costumes</span></div>
-        <div class="tile g2"><span>Réglage des lumières</span></div>
-        <div class="tile g3"><span>Salut final</span></div>
-        <div class="tile g4"><span>Construction du décor</span></div>
-        <div class="tile g5"><span>Avant le lever de rideau</span></div>
-      </div>
+      <ul class="photos" id="photos-sm">
+        <li><button type="button" class="ph-btn" data-i="0" aria-label="Agrandir la photo 1"><img src="img/sourire-01.jpg" alt="Une comédienne et un comédien se maquillent dans les coulisses (noir et blanc)" width="970" height="648" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="1" aria-label="Agrandir la photo 2"><img src="img/sourire-02.jpg" alt="Une comédienne souriante assise à une table de maquillage (noir et blanc)" width="968" height="644" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="2" aria-label="Agrandir la photo 3"><img src="img/sourire-03.jpg" alt="Un comédien aux bras croisés regarde au loin dans les coulisses (noir et blanc)" width="968" height="648" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="3" aria-label="Agrandir la photo 4"><img src="img/sourire-04.jpg" alt="Deux gardiens du Louvre en costume noir et lunettes de soleil" width="968" height="644" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="4" aria-label="Agrandir la photo 5"><img src="img/sourire-05.jpg" alt="Un comédien à casquette réfléchit, une comédienne lève le doigt derrière lui" width="966" height="644" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="5" aria-label="Agrandir la photo 6"><img src="img/sourire-06.jpg" alt="Un gardien du Louvre stupéfait sous une lumière bleue, une comédienne en retrait" width="962" height="634" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="6" aria-label="Agrandir la photo 7"><img src="img/sourire-07.jpg" alt="Un comédien en gilet jaune crie sur scène" width="964" height="642" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="7" aria-label="Agrandir la photo 8"><img src="img/sourire-08.jpg" alt="Un comédien avec un casque de vélo vert, l'air perplexe" width="424" height="644" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="8" aria-label="Agrandir la photo 9"><img src="img/sourire-09.jpg" alt="Une femme en foulard à fleurs et un homme à casquette orange" width="970" height="640" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="9" aria-label="Agrandir la photo 10"><img src="img/sourire-10.jpg" alt="Un agent de sécurité en gants blancs se penche vers une vitrine" width="964" height="640" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="10" aria-label="Agrandir la photo 11"><img src="img/sourire-11.jpg" alt="Une comédienne en cravate verte, le regard levé" width="974" height="644" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="11" aria-label="Agrandir la photo 12"><img src="img/sourire-12.jpg" alt="Une gardienne du Louvre et une comédienne sous une lumière violette" width="970" height="644" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="12" aria-label="Agrandir la photo 13"><img src="img/sourire-13.jpg" alt="Une comédienne en écharpe bleue gesticule à côté d'un comédien à lunettes" width="972" height="646" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="13" aria-label="Agrandir la photo 14"><img src="img/sourire-14.jpg" alt="Un comédien au doigt levé et une comédienne en chemise blanche" width="968" height="644" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="14" aria-label="Agrandir la photo 15"><img src="img/sourire-15.jpg" alt="Deux agents de sécurité en lunettes noires, l'un téléphone" width="954" height="640" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="15" aria-label="Agrandir la photo 16"><img src="img/sourire-16.jpg" alt="Un comédien et une comédienne chantent sur scène" width="970" height="644" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="16" aria-label="Agrandir la photo 17"><img src="img/sourire-17.jpg" alt="Les quatre comédiens alignés derrière les cordons rouges" width="968" height="642" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="17" aria-label="Agrandir la photo 18"><img src="img/sourire-18.jpg" alt="Les quatre comédiens immobiles derrière les cordons rouges" width="970" height="644" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="18" aria-label="Agrandir la photo 19"><img src="img/sourire-19.jpg" alt="Les comédiens en pleine action sous une lumière rouge" width="966" height="634" loading="lazy"></button></li>
+      </ul>
+      <p class="credit">Photos : Lauren Pasche</p>
     </div>
   </section>
 
@@ -308,13 +356,25 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
       <h2>Nous contacter</h2>
       <div class="book">
         <div class="contact">
-          <h3>Appelez-nous</h3>
-          <p>Une question, une envie de nous voir jouer ? Appelez-nous ou envoyez-nous un message. Les réservations ouvriront avec les premières dates.</p>
-          <span class="mail" id="mail">078 214 05 37</span>
-          <div class="row">
-            <button class="btn btn-accent" type="button" id="copy">Copier le numéro</button>
-            <span id="copy-status" role="status"></span>
-          </div>
+          <h3>Nous joindre</h3>
+          <p>Une question, une envie de nous voir jouer ? Appelez-nous ou écrivez-nous. Les réservations ouvriront avec les premières dates.</p>
+          <dl class="channels">
+            <div>
+              <dt>Téléphone</dt>
+              <dd>
+                <a class="chan" id="phone" href="tel:+41782140537">078 214 05 37</a>
+                <button class="btn btn-accent btn-sm" type="button" data-copy="phone">Copier</button>
+              </dd>
+            </div>
+            <div>
+              <dt>E-mail</dt>
+              <dd>
+                <a class="chan" id="email" href="mailto:reservation@namass-pamouss.ch">reservation@namass-pamouss.ch</a>
+                <button class="btn btn-accent btn-sm" type="button" data-copy="email">Copier</button>
+              </dd>
+            </div>
+          </dl>
+          <span id="copy-status" role="status"></span>
         </div>
       </div>
     </div>
@@ -340,6 +400,116 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
     </div>
   </section>
 </div>
+
+<!-- ========== PAGE SPECTACLES PASSÉS ========== -->
+<div id="past" hidden>
+  <section class="hero compact">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Spectacles passés · Tournée 2025–2026</p>
+          <h1>Contact</h1>
+          <p class="lead">Retour sur la tournée 2025–2026 de Namass Pamouss.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Le spectacle</p>
+      <h2>De quoi parle « Contact »</h2>
+      <div class="play">
+        <div>
+          <p class="synopsis">Création 2025 de la Compagnie Namass Pamouss. Alexia vit seule, entourée d’écrans, et un Narrateur guide le public dans son quotidien hyperconnecté, là où l’on parle, on écrit, on partage, mais où l’on ne se touche plus.</p>
+          <p class="synopsis">Entre dialogues, projections, danse et chansons, une pièce qui ne donne pas de réponses mais invite à ressentir, jusqu’à une chute que personne n’attend.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Texte</dt><dd>François Intriere, avec deux membres de la compagnie</dd></div>
+          <div><dt>Distribution</dt><dd>3 comédiens pour 10 rôles</dd></div>
+          <div><dt>Musique</dt><dd>Un musicien en direct, compositions originales</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <p class="eyebrow">Les représentations</p>
+      <h2>Où nous avons joué</h2>
+      <ul class="dates">
+        <li>
+          <div class="date"><span class="day">1</span><span class="mon">nov. 2025</span></div>
+          <div class="what"><strong>Théâtre du Bout du Chemin</strong><span>Vucherens · samedi</span></div>
+        </li>
+        <li>
+          <div class="date"><span class="day">7</span><span class="mon">nov. 2025</span></div>
+          <div class="what"><strong>Théâtre du Bout du Chemin</strong><span>Vucherens · vendredi</span></div>
+        </li>
+        <li>
+          <div class="date"><span class="day">8</span><span class="mon">nov. 2025</span></div>
+          <div class="what"><strong>Théâtre du Bout du Chemin</strong><span>Vucherens · samedi</span></div>
+        </li>
+        <li>
+          <div class="date"><span class="day">14</span><span class="mon">nov. 2025</span></div>
+          <div class="what"><strong>Théâtre de la Corde</strong><span>Moudon · vendredi</span></div>
+        </li>
+        <li>
+          <div class="date"><span class="day">15</span><span class="mon">nov. 2025</span></div>
+          <div class="what"><strong>Théâtre de la Corde</strong><span>Moudon · samedi</span></div>
+        </li>
+        <li>
+          <div class="date"><span class="day">21</span><span class="mon">nov. 2025</span></div>
+          <div class="what"><strong>Théâtre du Tonneau</strong><span>Lutry · vendredi</span></div>
+        </li>
+        <li>
+          <div class="date"><span class="day">22</span><span class="mon">nov. 2025</span></div>
+          <div class="what"><strong>Théâtre du Tonneau</strong><span>Lutry · samedi</span></div>
+        </li>
+        <li>
+          <div class="date"><span class="day">28</span><span class="mon">nov. 2025</span></div>
+          <div class="what"><strong>Théâtre du Bout du Chemin</strong><span>Vucherens · vendredi · soirée VIP avec repas</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Photos</p>
+      <h2>La tournée en images</h2>
+      <ul class="photos" id="photos">
+        <li><button type="button" class="ph-btn" data-i="0" aria-label="Agrandir la photo 1"><img src="img/contact-01.jpg" alt="Trois personnes souriantes derrière un comptoir en bois, avec des gâteaux" width="1080" height="713" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="1" aria-label="Agrandir la photo 2"><img src="img/contact-02.jpg" alt="Un comédien à casquette sous une lumière verte, une personne avec un casque de réalité virtuelle derrière lui" width="1400" height="933" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="2" aria-label="Agrandir la photo 3"><img src="img/contact-03.jpg" alt="Un comédien à casquette et une comédienne en combinaison rose devant leurs ordinateurs" width="1080" height="699" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="3" aria-label="Agrandir la photo 4"><img src="img/contact-04.jpg" alt="Scène sous lumière verte avec trois personnes portant des casques de réalité virtuelle" width="1400" height="933" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="4" aria-label="Agrandir la photo 5"><img src="img/contact-05.jpg" alt="Selfie de quatre personnes autour d&#x27;une table pendant une pause" width="1400" height="788" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="5" aria-label="Agrandir la photo 6"><img src="img/contact-06.jpg" alt="Une comédienne avec des antennes et une robe à pois, une autre personne endormie en combinaison rose" width="1001" height="1400" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="6" aria-label="Agrandir la photo 7"><img src="img/contact-07.jpg" alt="Un comédien à casquette et bretelles, la main derrière la tête, sur scène" width="1080" height="695" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="7" aria-label="Agrandir la photo 8"><img src="img/contact-08.jpg" alt="Une comédienne en combinaison rose surprise, à côté d&#x27;une comédienne en robe à pois et lunettes rouges" width="1080" height="916" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="8" aria-label="Agrandir la photo 9"><img src="img/contact-09.jpg" alt="Quatre personnes derrière un comptoir présentant des douceurs" width="1400" height="933" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="9" aria-label="Agrandir la photo 10"><img src="img/contact-10.jpg" alt="Deux hommes en conversation, vus de profil" width="1400" height="933" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="10" aria-label="Agrandir la photo 11"><img src="img/contact-11.jpg" alt="Deux scènes : une comédienne en combinaison rose avec un bâton lumineux, un comédien à casquette" width="1079" height="1367" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="11" aria-label="Agrandir la photo 12"><img src="img/contact-12.jpg" alt="Scène sous lumière violette : une comédienne en rose et une comédienne en tenue de policière" width="1400" height="933" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="12" aria-label="Agrandir la photo 13"><img src="img/contact-13.jpg" alt="Une comédienne en robe à pois et lunettes rouges au téléphone, sous lumière verte" width="1080" height="723" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="13" aria-label="Agrandir la photo 14"><img src="img/contact-14.jpg" alt="Trois comédiens sur scène devant le public" width="1080" height="743" loading="lazy"></button></li>
+        <li><button type="button" class="ph-btn" data-i="14" aria-label="Agrandir la photo 15"><img src="img/contact-15.jpg" alt="Une comédienne en combinaison rose qui joue de la guitare avec un balai" width="970" height="1400" loading="lazy"></button></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo de la tournée">
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-bar">
+    <span class="count" id="lb-count"></span>
+    <div class="grp">
+      <button class="btn btn-line" type="button" id="lb-prev">Précédente</button>
+      <button class="btn btn-line" type="button" id="lb-next">Suivante</button>
+      <button class="btn btn-gold" type="button" id="lb-close">Fermer</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog class="fiche" id="fiche" aria-labelledby="fiche-name">
   <div class="fiche-grid">
@@ -370,14 +540,15 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
      Pour afficher une vraie photo, renseigner "photo" avec l'image. */
   var members = [
     { name: "François Intriere", role: "Metteur en scène", since: "", roles: "", bio: "François Intriere est un homme de théâtre. Un metteur en scène qui aime les histoires, les personnages qui dérapent et les humains qui ne rentrent pas tout à fait dans les cases. Pendant plus d’une décennie, il a fait vibrer les planches du Théâtre du Lapin Vert à Lausanne. Puis il a pris la route : Lausanne, Chavornay, Orbe, Yverdon, Neuchâtel, Sion, la Bourgogne, Avignon, Paris… Son théâtre aime le mouvement, le rythme, les silences qui parlent et les regards qui en disent long. Il cherche une direction d’acteurs précise, généreuse, presque chorégraphique, où chaque geste compte et où l’émotion peut surgir là où on ne l’attend pas. François aime les rebelles, les hors-cadre et ceux qui déraillent avec style. Il aime aussi le hockey pour le choc, le rugby pour le panache et la bonne chère pour le réconfort. Quand il ne crée pas, il déguste. Quand il ne déguste pas, il râle. Et quand il râle, c’est souvent avec conviction !", photo: "img/francois.jpg" },
-    { name: "Jean-François Chapuisat", role: "Comédien", since: "", roles: "", bio: "Comédien chevronné, Jean-François Chapuisat s’est illustré sur de nombreuses scènes théâtrales romandes. Il a notamment incarné Nikandr Alexeïevitch dans « À part ça, ça va ? » mis en scène par Yves Pinguely, ainsi que Jonathan Brewster dans le classique « Arsenic et Vieilles Dentelles » sous la direction de Jean Mars. Sous la direction de Mirko Bacchini (Little Fish Creations), il a prêté ses traits aux personnages de David dans « Nos Désirs Sont Désordres » et d’Adam dans « Billet d’où ? », se produisant dans des lieux tels que le Théâtre de l’Odéon, L’Oxymore à Cully, le Théâtre de la Corde ou encore le Studio Théâtre Interface à Sion. Il a également interprété Salanche dans « Envers & Contre Tout » avec la Compagnie Diggelman au Théâtre de Beausobre à Morges. On le retrouvera en janvier 2027 au Théâtre Kléber-Méleau. En parallèle au théâtre, Jean-François Chapuisat a exploré le petit écran, notamment en incarnant un « présentateur fou » pour ICI TV lors du Montreux Jazz Festival, sous la direction de Michel Rossier.", photo: "img/jean-francois.jpg" },
+    { name: "Jean-François Chapuisat", role: "Comédien", since: "", roles: "", bio: "Comédien chevronné, Jean-François Chapuisat s’est illustré sur de nombreuses scènes théâtrales romandes. Il a notamment incarné Nikandr Alexeïevitch dans « À part ça, ça va ? » mis en scène par Yves Pinguely, ainsi que Jonathan Brewster dans le classique « Arsenic et Vieilles Dentelles » sous la direction de Jean Mars. Sous la direction de Mirko Bacchini (Little Fish Creations), il a prêté ses traits aux personnages de David dans « Nos Désirs Sont Désordres » et d’Adam dans « Billet d’où ? », se produisant dans des lieux tels que le Théâtre de l’Odéon, L’Oxymore à Cully, le Théâtre de la Corde ou encore le Studio Théâtre Interface à Sion. Il a également interprété Salanche dans « Envers & Contre Tout » avec la Compagnie Diggelman au Théâtre de Beausobre à Morges. On le retrouvera en janvier 2027 au Théâtre Kléber-Méleau. En parallèle au théâtre, Jean-François Chapuisat a exploré le petit écran, notamment en incarnant un « présentateur fou » pour ICI TV lors du Montreux Jazz Festival, sous la direction de Michel Rossier.", photo: "img/jean-francois.jpg?v=2" },
     { name: "Ulrike Dicke", role: "Comédienne", since: "", roles: "", bio: "Comédienne expérimentée, autrice et artiste aux multiples talents, Ulrike Dicke partage sa vie entre les planches, les plateaux de tournage et de nombreuses aventures artistiques. Formée au théâtre depuis 2009 et à la caméra depuis 2018, elle a interprété au fil des années une variété de rôles dans 15 productions théâtrales ainsi que dans des courts et longs-métrages. Son parcours l’a menée du théâtre classique et contemporain avec « Phèdre sans Racine », « Comédies tragiques » ou « Voltaire chez lui », jusqu’au cinéma avec des projets tels que « Je suis ce que tu voulais », « Héritage », « Les Vieilles Gâchettes » ou encore le long-métrage « Les Bras Casseurs ». Toujours désireuse d’enrichir son art, elle a notamment perfectionné sa pratique auprès de la New York Film Academy et lors de stages dirigés par Giles Foreman et Iris Bergmüller. Dans « Le Sourire Mystérieux », elle interprète Monica, la gardienne attentive du bien-être de la Joconde. Une mission qui exige patience, vigilance et diplomatie… surtout lorsqu’il faut gérer la personnalité bien affirmée du plus célèbre portrait du monde.", photo: "img/ulrike.jpg" },
-    { name: "Maika Ravussin", role: "Comédienne", since: "", roles: "", bio: "À seulement 16 ans, Maika Ravussin possède déjà une belle expérience de la scène. Formée auprès de François Intriere puis à l’École de théâtre Azimut d’Estavayer-le-Lac, elle s’est illustrée dans des rôles variés, passant avec aisance de la sirène maléfique au Roi Arthur, sans oublier une vendeuse de glaces héroïne d’un spectacle de rue ou encore le rôle de la doctoresse Emmel White, opposée au mystérieux Enigman. Dans « Le Sourire Mystérieux », elle interprète le rôle de Léa et relève également le défi d’incarner plusieurs personnages secondaires ainsi qu’une voix off. Une polyvalence qui lui va comme un gant. Passionnée par le chant et la danse, elle est dotée d’une excellente mémoire qui lui permet d’apprendre rapidement textes et chorégraphies. Trilingue français, italien et anglais, elle aborde chaque nouveau projet avec enthousiasme, curiosité et beaucoup d’énergie. Une jeune artiste prometteuse dont le sourire, lui, n’a rien de mystérieux lorsqu’elle est sur scène.", photo: "img/maika.jpg" },
-    { name: "Luc-Olivier Bünzli", role: "Comédien", since: "", roles: "", bio: "Passionné de chant depuis toujours, Luc-Olivier Bünzli a construit au fil des années un parcours riche et varié axé sur la musique. Après ses débuts en direction chorale au sein de la Jeunesse de Forel-Lavaux, il complète sa formation par deux certificats de direction de chœur au Conservatoire de Lausanne. Chef de chœur reconnu, il dirige successivement « Crescendo » à Palézieux puis crée le chœur « Parenthèse » à Savigny. Aujourd’hui, il dirige le chœur d’enfants de Surpierre ainsi que « Les Filles du Mardi ». Toujours attiré par de nouvelles aventures artistiques, Luc-Olivier découvre le cabaret avec la troupe « Tous au Jus » avant de rejoindre l’aventure Namass Pamouss dès sa création. Coproducteur de la troupe, il figurait déjà à l’affiche de « Contact », où il incarnait aussi bien le narrateur que plusieurs personnages et voix off. Artiste polyvalent, Luc-Olivier apporte à chaque projet son énergie communicative, sa sensibilité musicale et son indéniable talent de comédien.", photo: "img/luc-olivier.jpg" }
+    { name: "Maika Ravussin", role: "Comédienne", since: "", roles: "", bio: "À seulement 16 ans, Maika Ravussin possède déjà une belle expérience de la scène. Formée auprès de François Intriere puis à l’École de théâtre Azimut d’Estavayer-le-Lac, elle s’est illustrée dans des rôles variés, passant avec aisance de la sirène maléfique au Roi Arthur, sans oublier une vendeuse de glaces héroïne d’un spectacle de rue ou encore le rôle de la doctoresse Emmel White, opposée au mystérieux Enigman. Dans « Le Sourire Mystérieux », elle interprète le rôle de Léa et relève également le défi d’incarner plusieurs personnages secondaires ainsi qu’une voix off. Une polyvalence qui lui va comme un gant. Passionnée par le chant et la danse, elle est dotée d’une excellente mémoire qui lui permet d’apprendre rapidement textes et chorégraphies. Trilingue français, italien et anglais, elle aborde chaque nouveau projet avec enthousiasme, curiosité et beaucoup d’énergie. Une jeune artiste prometteuse dont le sourire, lui, n’a rien de mystérieux lorsqu’elle est sur scène.", photo: "img/maika.jpg?v=2" },
+    { name: "Luc-Olivier Bünzli", role: "Comédien", since: "", roles: "", bio: "Passionné de chant depuis toujours, Luc-Olivier Bünzli a construit au fil des années un parcours riche et varié axé sur la musique. Après ses débuts en direction chorale au sein de la Jeunesse de Forel-Lavaux, il complète sa formation par deux certificats de direction de chœur au Conservatoire de Lausanne. Chef de chœur reconnu, il dirige successivement « Crescendo » à Palézieux puis crée le chœur « Parenthèse » à Savigny. Aujourd’hui, il dirige le chœur d’enfants de Surpierre ainsi que « Les Filles du Mardi ». Toujours attiré par de nouvelles aventures artistiques, Luc-Olivier découvre le cabaret avec la troupe « Tous au Jus » avant de rejoindre l’aventure Namass Pamouss dès sa création. Coproducteur de la troupe, il figurait déjà à l’affiche de « Contact », où il incarnait aussi bien le narrateur que plusieurs personnages et voix off. Artiste polyvalent, Luc-Olivier apporte à chaque projet son énergie communicative, sa sensibilité musicale et son indéniable talent de comédien.", photo: "img/luc-olivier.jpg?v=2" }
   ];
 
   var home = document.getElementById("home");
   var team = document.getElementById("team");
+  var past = document.getElementById("past");
   var list = document.getElementById("members");
   var dlg = document.getElementById("fiche");
   var current = 0;
@@ -450,46 +621,88 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--mu
   document.getElementById("fiche-next").addEventListener("click", function () { fillFiche(current + 1); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) closeFiche(); });
 
+  /* Photos de la tournée : agrandissement */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lb-img");
+  var lbCount = document.getElementById("lb-count");
+  var shots = [];
+  var lbIndex = 0;
+  function showShot(i) {
+    lbIndex = (i + shots.length) % shots.length;
+    lbImg.src = shots[lbIndex].getAttribute("src");
+    lbImg.alt = shots[lbIndex].alt;
+    lbCount.textContent = (lbIndex + 1) + " / " + shots.length;
+  }
+  function openShot(list, i) {
+    shots = list;
+    showShot(i);
+    if (typeof lb.showModal === "function") { if (!lb.open) lb.showModal(); }
+    else { lb.setAttribute("open", ""); }
+  }
+  function closeShot() {
+    if (typeof lb.close === "function") lb.close(); else lb.removeAttribute("open");
+  }
+  ["#photos", "#photos-sm"].forEach(function (sel) {
+    var list = Array.prototype.slice.call(document.querySelectorAll(sel + " img"));
+    list.forEach(function (img, i) {
+      img.parentNode.addEventListener("click", function () { openShot(list, i); });
+    });
+  });
+  document.getElementById("lb-prev").addEventListener("click", function () { showShot(lbIndex - 1); });
+  document.getElementById("lb-next").addEventListener("click", function () { showShot(lbIndex + 1); });
+  document.getElementById("lb-close").addEventListener("click", closeShot);
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeShot(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.open) return;
+    if (e.key === "ArrowLeft") showShot(lbIndex - 1);
+    if (e.key === "ArrowRight") showShot(lbIndex + 1);
+  });
+
   /* Navigation : la page "La troupe" est une vue à part, le reste défile sur l'accueil */
   var links = document.querySelectorAll("[data-nav]");
   function route() {
     var h = (location.hash || "").replace("#", "");
     var onTeam = h === "troupe";
+    var onPast = h === "passes";
     team.hidden = !onTeam;
-    home.hidden = onTeam;
+    past.hidden = !onPast;
+    home.hidden = onTeam || onPast;
     links.forEach(function (a) {
       if (a.getAttribute("data-nav") === h) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    if (onTeam) { window.scrollTo(0, 0); return; }
+    if (onTeam || onPast) { window.scrollTo(0, 0); return; }
     var el = h ? document.getElementById(h) : null;
     if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
   route();
 
-  /* Copier le numéro de téléphone */
-  var copyBtn = document.getElementById("copy");
-  var mail = document.getElementById("mail");
+  /* Copier le téléphone ou l'adresse e-mail */
   var status = document.getElementById("copy-status");
-  copyBtn.addEventListener("click", function () {
-    function fallback() {
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      var isPhone = btn.getAttribute("data-copy") === "phone";
+      function fallback() {
+        try {
+          var r = document.createRange();
+          r.selectNodeContents(el);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(r);
+        } catch (e) {}
+        status.textContent = isPhone ? "Numéro sélectionné, copiez-le avec Ctrl+C." : "Adresse sélectionnée, copiez-la avec Ctrl+C.";
+      }
       try {
-        var r = document.createRange();
-        r.selectNodeContents(mail);
-        var s = window.getSelection();
-        s.removeAllRanges();
-        s.addRange(r);
-      } catch (e) {}
-      status.textContent = "Numéro sélectionné, copiez-le avec Ctrl+C.";
-    }
-    try {
-      navigator.clipboard.writeText(mail.textContent.replace(/\u00a0/g, " ")).then(function () {
-        status.textContent = "Numéro copié.";
-      }, fallback);
-    } catch (e) { fallback(); }
+        navigator.clipboard.writeText(el.textContent.replace(/\u00a0/g, " ")).then(function () {
+          status.textContent = isPhone ? "Numéro copié." : "Adresse copiée.";
+        }, fallback);
+      } catch (e) { fallback(); }
+    });
   });
 })();
 </script>
+
 </body>
 </html>
