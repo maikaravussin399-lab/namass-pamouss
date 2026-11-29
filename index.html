@@ -71,10 +71,18 @@ p { margin: 0; }
 }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.01em; color: var(--fg); text-decoration: none; }
 .brand img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; display: block; }
-.nav { display: flex; flex-wrap: wrap; gap: 2px 18px; }
-.nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; padding: 4px 0; border-bottom: 2px solid transparent; }
-.nav a:hover { color: var(--fg); }
-.nav a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+.site-header .wrap { position: relative; flex-wrap: nowrap; }
+.burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 46px; height: 46px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; flex: none; }
+.burger span { display: block; height: 2.5px; border-radius: 2px; background: var(--fg); transition: transform 0.2s ease, opacity 0.2s ease; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.burger:focus-visible, .nav a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.nav { display: none; position: absolute; top: 100%; right: 0; min-width: 240px; flex-direction: column; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 30px rgba(20, 14, 60, 0.18); }
+.nav.open { display: flex; }
+.nav a { color: var(--fg); text-decoration: none; font-weight: 600; font-size: 1.05rem; padding: 12px 14px; border-radius: 6px; border-bottom: 0; }
+.nav a:hover { background: var(--bg); }
+.nav a[aria-current="page"] { background: var(--bg); box-shadow: inset 3px 0 0 var(--accent); }
 
 /* Boutons */
 .btn {
@@ -251,7 +259,8 @@ dialog.lightbox::backdrop { background: rgba(12, 9, 34, 0.8); }
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="#accueil"><img src="img/logo.jpg" alt="" width="44" height="44"><span>Namass Pamouss</span></a>
-    <nav class="nav" aria-label="Navigation principale">
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
       <a href="#agenda" data-nav="agenda">Agenda</a>
       <a href="#spectacle" data-nav="spectacle">Le spectacle</a>
       <a href="#troupe" data-nav="troupe">La troupe</a>
@@ -657,6 +666,19 @@ dialog.lightbox::backdrop { background: rgba(12, 9, 34, 0.8); }
     if (e.key === "ArrowLeft") showShot(lbIndex - 1);
     if (e.key === "ArrowRight") showShot(lbIndex + 1);
   });
+
+  /* Menu burger */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menu");
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  }
+  burger.addEventListener("click", function (e) { e.stopPropagation(); setMenu(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", function (e) { if (!menu.contains(e.target)) setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
 
   /* Navigation : la page "La troupe" est une vue à part, le reste défile sur l'accueil */
   var links = document.querySelectorAll("[data-nav]");
